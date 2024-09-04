@@ -1,10 +1,24 @@
-N, M = map(int, input().split())
+import sys
+
+# 빠른 입력을 위해 sys.stdin.read 사용
+input = sys.stdin.read
+data = input().split()
+
+# N과 M을 입력받음
+N = int(data[0])
+M = int(data[1])
+
+# 인접 리스트 초기화
 adj_list = [[] for _ in range(N + 1)]
 
-for i in range(M):
-    a, b = map(int, input().split())
+# 간선 정보 입력
+index = 2
+for _ in range(M):
+    a = int(data[index])
+    b = int(data[index + 1])
     adj_list[a].append(b)
     adj_list[b].append(a)
+    index += 2
 
 discoverd = [False for _ in range(N + 1)]
 queue = []
