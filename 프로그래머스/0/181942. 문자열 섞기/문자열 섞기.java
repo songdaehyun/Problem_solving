@@ -4,7 +4,8 @@ class Solution {
         for(int i = 0; i < str1.length(); i ++ ){
             char a = str1.charAt(i);
             char b = str2.charAt(i);
-            answer = answer + (String.valueOf(a) + String.valueOf(b));
+            answer += a;
+            answer += b;
         }
         return answer;
     }
